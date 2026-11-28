@@ -240,7 +240,7 @@ document.getElementById("card-grid").innerHTML = renderCards(cards);
 
 document.addEventListener("click", function(e) {
     // smooth scroll for all anchor links
-    const link = e.target.closest("a[href^='#']");
+    const link = e.target.closest("a[href^='#']:not([href='#'])");
     if (link) {
         e.preventDefault();
         const target = document.querySelector(link.getAttribute("href"));
