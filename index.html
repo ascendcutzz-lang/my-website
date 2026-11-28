@@ -263,6 +263,50 @@ document.addEventListener("click", function(e) {
 // Direct form submission avoids the browser/AJAX response issues.
 document.getElementById("quick-book-form").addEventListener("submit", function(e) {
     e.preventDefault();
+
+    const name = document.getElementById("form-name").value.trim();
+    const service = document.getElementById("form-service").value;
+    const email = document.getElementById("form-contact").value.trim();
+    const feedback = document.getElementById("form-feedback");
+    const submitButton = this.querySelector('button[type="submit"]');
+
+    if (!name || !service || !email) {
+        feedback.textContent = "Please fill in all fields.";
+        feedback.className = "text-sm text-center mt-3 text-red-500";
+        feedback.classList.remove("hidden");
+        return;
+    }
+
+    const serviceLabel = service === "fade" ? "Fade only – €10" : "Scissor + Fade – €15";
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+
+    const outgoing = document.createElement("form");
+    outgoing.method = "POST";
+    outgoing.action = "https://formsubmit.co/Ascend.cutzz@gmail.com";
+
+    const fields = {
+        name: name,
+        email: email,
+        service: serviceLabel,
+        _subject: "New Ascend Cutzz booking request",
+        _template: "table",
+        _captcha: "false"
+    };
+
+    Object.entries(fields).forEach(([key, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = value;
+        outgoing.appendChild(input);
+    });
+
+    document.body.appendChild(outgoing);
+    outgoing.submit();
+});("submit", function(e) {
+    e.preventDefault();
     const name = document.getElementById("form-name").value.trim();
     const service = document.getElementById("form-service").value;
     const contact = document.getElementById("form-contact").value.trim();
